@@ -123,5 +123,36 @@ export const projectsData: Project[] = [
     problem: '연체·파손·커뮤니티 위반 등 복합 사유에 따른 실시간 권한(대출·글쓰기·댓글) 제어와 탈퇴 회원 이력 보존이 필요했으며, 제재가 연결된 게시글 강제 삭제 시 외래키(FK) 제약조건 위반 오류 및 모바일 뷰·Summernote 에디터 호환성 문제가 발생했습니다.',
     solution: '계정 상태와 활성 제재 이력을 조합한 실시간 권한 검증 쿼리와 3단계 누적 차등 제재·탈퇴 마스킹 백업(member_deleted)을 구현했습니다. 또한 FK 참조를 선행 분리(null)하는 관리자 안전 삭제와 Apache POI(XSSFWorkbook) 다중 시트 엑셀 리포트 2종을 개발하고, 모바일 카드형 뷰 전환 및 에디터 유튜브 정규식 패치·빈 게시글 이중 검증을 적용했습니다.',
     result: '외래키 충돌 없는 데이터 정합성과 실시간 도메인 권한 통제를 확보하고, 관리자 리포팅 자동화 및 브레이크포인트별 반응형 UI/UX 완성을 통해 총 63개 커밋(기능·수정 21건, PR 병합·충돌 해결 42건)으로 팀 프로덕션 완성도를 견인했습니다.'
+  },
+  {
+    id: 'dev-doc-qa',
+    title: 'Dev-Doc Q&A (RAG 기반 면접 조언 AI 웹 서비스)',
+    subtitle: '이력서(PDF)·README 기반 맞춤형 꼬리 질문 생성 및 pgvector RAG 모의 면접 코칭 플랫폼',
+    category: 'Personal',
+    period: '2026.12.11 ~ 2026.12.22',
+    teamSize: '1명 (개인 프로젝트)',
+    role: 'React 19 프론트엔드, Spring Boot(JWT·S3 Presigned URL·@Async) 백엔드, FastAPI+pgvector RAG AI Worker, AWS(VPC/EC2/RDS/S3) 및 GitHub Actions CI/CD 전 계층 구축',
+    tags: ['Spring Boot', 'FastAPI', 'React', 'PostgreSQL', 'pgvector', 'LangChain', 'K-EXAONE', 'AWS', 'Docker'],
+    githubUrl: 'https://github.com/PandaGom7/resume',
+    demoUrl: 'http://devdoc-qa-web-mj.s3-website-ap-southeast-2.amazonaws.com',
+    summary: '개발자 이력서(PDF)나 프로젝트 README.md를 업로드하면 구조 기반 청킹과 pgvector 임베딩을 거쳐 채용 담당자 관점의 맞춤형 꼬리 질문 5개를 생성하고, 업로드한 문서 근거(Top-K=3)만을 바탕으로 2~3분 실전 면접 답변을 코칭하는 클라우드 네이티브 풀스택 RAG 서비스입니다.',
+    problem: '단순 글자 수 청킹으로 인한 이력서·마크다운 문맥 단절, Linux Docker CPU 환경에서의 PyTorch/Tokenizers 스레드 데드락 및 타임아웃, AWS S3 리전 불일치로 인한 301 CORS 차단과 Private RDS 통신 불가, 그리고 GitHub Actions 배포 시 EC2 SSH(22) 보안 개방 문제가 발생했습니다.',
+    solution: 'MarkdownHeaderTextSplitter와 PDF 구조·한국어 문장 경계 청킹으로 파이프라인을 이원화하고, TOKENIZERS_PARALLELISM=false 및 lifespan 모델 사전 워밍업·hf_cache 볼륨으로 데드락과 지연을 해소했습니다. 또한 S3 Presigned PUT 직전송·리전 일치, RDS 보안 그룹의 EC2 SG 최소 권한 허용, GitHub Actions 배포 직전 Runner IP(/32) 임시 개방 후 if: always() 즉시 회수 파이프라인을 구축했습니다.',
+    result: '외부 임베딩 API 비용 0원(CPU 기반 ko-sroberta-multitask)과 Spring JPA·FastAPI pgvector 테이블 소유권 분리를 달성하고, 근거 출처(sources_json) 영구 저장 및 [직접 보완] 뱃지로 환각을 통제한 프로덕션 RAG 서비스를 AWS(S3·EC2·Private RDS)에 배포 완료했습니다.'
+  },
+  {
+    id: 'weathercodi',
+    title: 'WeatherFit (날씨·체형 기반 AI 패션 코디 어드바이저)',
+    subtitle: '기상청 단기예보와 신체 스펙·취향 온보딩을 결합한 Spring AI(Gemini) 부위별 코디 추천 챗봇',
+    category: 'Team',
+    period: '2026.11 ~ 2026.12',
+    teamSize: '팀 프로젝트',
+    role: '2단계 온보딩·취향 검증 파이프라인, 기상청 발표시각 계산 및 DB 캐싱·Fallback, Spring AI(Gemini) 정형 JSON 프롬프트 설계, 전역 예외 처리, 모듈형 Thymeleaf 반응형 UI 및 Python Selenium 8단계 자동 시연 구축',
+    tags: ['Java', 'Spring Boot', 'Spring AI', 'Gemini API', 'MySQL', 'Spring Security', 'Thymeleaf', 'Selenium'],
+    githubUrl: 'https://github.com/human07aipython/weatherCodi',
+    summary: '기상청 단기예보·초단기실황 데이터와 회원의 신체 스펙·선호 스타일(7종)·핏(5종) 온보딩 정보를 결합해 외투·상의·하의·신발·스타일링 팁을 부위별로 추천하고 추천 이력을 스냅샷으로 관리하는 AI 패션 어드바이저 웹 챗봇 서비스입니다.',
+    problem: '초기 신규 회원의 취향 데이터 부족으로 인한 추천 콜드 스타트, 기상청 단기예보(1일 8회 발표시각) 호출 시 발생하는 외부 API 트래픽 한도·응답 지연 및 장애 위험, 그리고 LLM 비정형 자유 텍스트 응답의 파싱 불안정성과 화면 축소 시 헤더 레이아웃 깨짐 문제가 있었습니다.',
+    solution: '신체 스펙과 스타일·핏 다중 카드 선택을 결합한 2단계 온보딩(UserPreferenceService)을 단일화하고, KmaBaseTimeCalculator로 유효 발표시각을 자동 계산해 MySQL(weather_short_forecast) DB 캐시 우선 조회 및 샘플 배너 Fallback을 적용했습니다. 또한 PromptBuilder로 순수 JSON 스키마(5개 부위) 응답과 추천 근거 스냅샷(prompt_history·coordi_list) 분리 저장을 구현하고, GlobalExceptionHandler·clamp() 제자리 전환형 반응형 헤더·Selenium 랜덤 페르소나 8단계 자동 시연을 구축했습니다.',
+    result: '외부 기상청 API 호출 부하와 장애 리스크를 최소화하면서도 일관된 정형 JSON 코디 추천 및 이력 추적 환경을 완성했으며, JUnit 5·MockMvc 3개 도메인 통합 테스트와 Python Selenium 8단계 E2E 자동 시연으로 전체 사용자 흐름의 안정성과 완성도를 검증했습니다.'
   }
 ];

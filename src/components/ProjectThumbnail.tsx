@@ -409,6 +409,122 @@ export const ProjectThumbnail: React.FC<ProjectThumbnailProps> = ({ projectId })
         </div>
       );
 
+    case 'dev-doc-qa':
+      return (
+        <div className="w-full h-full bg-gradient-to-br from-violet-950/90 via-slate-900 to-sky-950/80 p-4 flex flex-col justify-between relative overflow-hidden select-none">
+          <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#a78bfa_1px,transparent_1px)] [background-size:16px_16px]" />
+
+          <div className="relative z-10 flex items-center justify-between">
+            <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">
+              pgvector RAG &amp; K-EXAONE 2.5
+            </span>
+            <span className="flex items-center gap-1 text-[10px] text-sky-400 font-mono">
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+              AWS Cloud Native
+            </span>
+          </div>
+
+          <div className="relative z-10 my-auto py-1.5">
+            <div className="flex items-center justify-between gap-1 text-[10px]">
+              <div className="flex-1 p-1.5 rounded bg-slate-800/90 border border-slate-700 text-center shadow">
+                <span className="text-sky-300 font-bold block">React + S3</span>
+                <span className="text-[9px] text-slate-400">Presigned PUT</span>
+              </div>
+              <span className="text-violet-400 font-bold">&rarr;</span>
+              <div className="flex-1 p-1.5 rounded bg-emerald-950/60 border border-emerald-500/40 text-center shadow">
+                <span className="text-emerald-300 font-bold block">Spring Boot</span>
+                <span className="text-[9px] text-emerald-400/90">JWT / @Async</span>
+              </div>
+              <span className="text-violet-400 font-bold">&rarr;</span>
+              <div className="flex-1 p-1.5 rounded bg-violet-950/70 border border-violet-500/50 text-center shadow">
+                <span className="text-violet-200 font-bold block">FastAPI RAG</span>
+                <span className="text-[9px] text-violet-300/90">pgvector Top-3</span>
+              </div>
+              <span className="text-violet-400 font-bold">&rarr;</span>
+              <div className="p-1.5 rounded bg-indigo-950/70 border border-indigo-500/40 text-center shadow">
+                <span className="text-indigo-200 font-bold block">K-EXAONE</span>
+                <span className="text-[9px] text-indigo-300/90">5 Q&amp;A Coach</span>
+              </div>
+            </div>
+
+            <div className="mt-2.5 flex items-center justify-center gap-2 text-[9px] font-mono">
+              <span className="px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-slate-300">
+                ko-sroberta CPU (₩0)
+              </span>
+              <span className="px-2 py-0.5 rounded bg-sky-950/60 border border-sky-500/40 text-sky-300">
+                Private RDS + EC2 SG
+              </span>
+              <span className="px-2 py-0.5 rounded bg-violet-950/60 border border-violet-500/40 text-violet-300">
+                Dynamic SSH CI/CD
+              </span>
+            </div>
+          </div>
+
+          <div className="relative z-10 flex justify-between items-center text-[10px] text-slate-400 border-t border-slate-800/80 pt-1.5 font-mono">
+            <span>Stateless Presigned Upload</span>
+            <span className="text-violet-300 font-semibold">Live on AWS S3 &amp; EC2</span>
+          </div>
+        </div>
+      );
+
+    case 'weathercodi':
+      return (
+        <div className="w-full h-full bg-gradient-to-br from-sky-950/90 via-slate-900 to-cyan-950/80 p-4 flex flex-col justify-between relative overflow-hidden select-none">
+          <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]" />
+
+          <div className="relative z-10 flex items-center justify-between">
+            <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">
+              Spring AI (Gemini) × KMA API
+            </span>
+            <span className="flex items-center gap-1 text-[10px] text-cyan-300 font-mono">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+              DB Cache &amp; Fallback
+            </span>
+          </div>
+
+          <div className="relative z-10 my-auto py-1.5">
+            <div className="flex items-center justify-between gap-1 text-[10px]">
+              <div className="flex-1 p-1.5 rounded bg-slate-800/90 border border-slate-700 text-center shadow">
+                <span className="text-amber-300 font-bold block">Onboarding</span>
+                <span className="text-[9px] text-slate-400">Spec · 7Style · 5Fit</span>
+              </div>
+              <span className="text-sky-400 font-bold">+</span>
+              <div className="flex-1 p-1.5 rounded bg-sky-950/70 border border-sky-500/40 text-center shadow">
+                <span className="text-sky-300 font-bold block">KMA Cache</span>
+                <span className="text-[9px] text-sky-400/90">BaseTime + MySQL</span>
+              </div>
+              <span className="text-sky-400 font-bold">&rarr;</span>
+              <div className="flex-1 p-1.5 rounded bg-cyan-950/70 border border-cyan-500/50 text-center shadow">
+                <span className="text-cyan-200 font-bold block">PromptBuilder</span>
+                <span className="text-[9px] text-cyan-300/90">Strict JSON</span>
+              </div>
+              <span className="text-sky-400 font-bold">&rarr;</span>
+              <div className="p-1.5 rounded bg-emerald-950/60 border border-emerald-500/40 text-center shadow">
+                <span className="text-emerald-300 font-bold block">5-Part Coordi</span>
+                <span className="text-[9px] text-emerald-400/90">Snapshot DB</span>
+              </div>
+            </div>
+
+            <div className="mt-2.5 flex items-center justify-center gap-2 text-[9px] font-mono">
+              <span className="px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-slate-300">
+                GlobalExceptionHandler
+              </span>
+              <span className="px-2 py-0.5 rounded bg-sky-950/60 border border-sky-500/40 text-sky-300">
+                clamp() Responsive UI
+              </span>
+              <span className="px-2 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/40 text-cyan-300">
+                Selenium 8-Step E2E
+              </span>
+            </div>
+          </div>
+
+          <div className="relative z-10 flex justify-between items-center text-[10px] text-slate-400 border-t border-slate-800/80 pt-1.5 font-mono">
+            <span>Spring Boot 4.1 &amp; Thymeleaf</span>
+            <span className="text-sky-300 font-semibold">JUnit 5 + MockMvc Verified</span>
+          </div>
+        </div>
+      );
+
     default:
       return (
         <div className="w-full h-full bg-slate-800 flex items-center justify-center text-slate-500">
